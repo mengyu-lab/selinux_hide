@@ -61,14 +61,14 @@ jobs:
           artifact-name-rule: ${name}
 
       - name: Delete existing release
-        if: (github.event.inputs.release == 'true' || github.event_name == 'push') && success() && !cancelled()
+        if: github.event.inputs.release == 'true' && success() && !cancelled()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release delete "v${{ github.event.inputs.version || '2.1.1' }}" --yes --cleanup-tag || true
 
       - name: Upload release
-        if: (github.event.inputs.release == 'true' || github.event_name == 'push') && success() && !cancelled()
+        if: github.event.inputs.release == 'true' && success() && !cancelled()
         uses: ncipollo/release-action@v1.14.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
