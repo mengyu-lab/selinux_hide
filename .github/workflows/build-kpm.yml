@@ -61,17 +61,13 @@ jobs:
           artifact-name-rule: ${name}
 
       - name: Upload release
-        if: github.event.inputs.release == 'true' && success() && !cancelled()
+        if: (github.event.inputs.release == 'true' || github.event_name == 'push') && success() && !cancelled()
         uses: ncipollo/release-action@v1.14.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           name: selinux_maf_fork v${{ github.event.inputs.version || '2.1.1' }}
           tag: v${{ github.event.inputs.version || '2.1.1' }}
           body: |
-            ## selinux_maf_fork v${{ github.event.inputs.version || '2.1.1' }}
-
-            基于 `741afb7/selinux_maf_fork` 1.1.9.2 移植的 SukiSU 配套纯 KPM SELinux 隐藏模块。
-
             ### 主要功能
             - 内置运行时内核 BTF 布局解析，无需额外 btf-offsets 配置文件。
             - 优先使用 SukiSU `backup_sepolicy` 作为干净策略源；关闭 feature 4 时保活备份策略，避免开机反复重启。
