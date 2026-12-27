@@ -61,7 +61,7 @@ jobs:
           artifact-name-rule: ${name}
 
       - name: Upload release
-        if: (github.event.inputs.release == 'true' || github.event_name == 'push') && success() && !cancelled()
+        if: github.event.inputs.release == 'true' && success() && !cancelled()
         uses: ncipollo/release-action@v1.14.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
