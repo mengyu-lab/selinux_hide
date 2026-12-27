@@ -11,11 +11,11 @@ on:
       release:
         description: 'Push a new release'
         required: false
-        default: 'false'
+        default: 'true'
       version:
         description: 'release version'
         required: false
-        default: '2024051900'
+        default: '2.1.1'
 
 jobs:
   Build-on-Ubuntu:
@@ -65,11 +65,32 @@ jobs:
         uses: ncipollo/release-action@v1.14.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          name: ${{ github.event.inputs.version }}
-          tag: ${{ github.event.inputs.version }}
-          body: This release is built by github-action.
+          name: selinux_maf_fork v${{ github.event.inputs.version }}
+          tag: v${{ github.event.inputs.version }}
+          body: |
+            ## selinux_maf_fork v${{ github.event.inputs.version }}
+
+            基于 `741afb7/selinux_maf_fork` 1.1.9.2 移植的 SukiSU 配套纯 KPM SELinux 隐藏模块。
+
+            ### 主要更新
+            - 模块名改为仓库名 `selinux_maf_fork`，版本号保持 `2.1.1`。
+            - 内置运行时内核 BTF 布局解析，不再依赖额外的 btf-offsets 配置文件。
+            - 优先使用 SukiSU 的 `backup_sepolicy` 作为干净策略源，并在关闭管理器自带隐藏（feature 4）时保活备份策略，修复开机反复重启问题。
+            - 对 `/sys/fs/selinux/access`、`/sys/fs/selinux/context`、`/sys/fs/selinux/status` 以及 `avc/cache_stats`、`ss/sidtab_hash_stats` 等接口返回干净策略视图。
+            - 保留 feature 4 开关的两种组合：开启时可与 KPM 共用；关闭时由 KPM 单独接管隐藏。
+
+            ### 适用环境
+            - 测试环境：一加 13T（OnePlus PLK110），Android 17，内核 6.6.143，SukiSU。
+            - 支持 Linux 4.19+，部分 4.14 内核需存在 `selinux_state` 等符号。
+
+            ### 安装
+            - 直接刷入或加载附件中的 `selinux_maf_fork_${{ github.event.inputs.version }}.kpm`（纯 KPM）。
+
+            ### 信息
+            - 作者：Admire, 741afb7, mengyu
+            - 版本号：2.1.1
+            - 协议：GPL v3
           artifacts: "target/*.kpm"
           allowUpdates: true
           makeLatest: true
-          omitBodyDuringUpdate: true
           replacesArtifacts: true
