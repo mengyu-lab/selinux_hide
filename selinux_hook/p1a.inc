@@ -25,7 +25,7 @@
 #include <kputils.h>
 #include "selinux_policy.h"
 
-KPM_NAME("selinux_maf_fork");
+KPM_NAME("selinux_hide_kpm");
 KPM_VERSION("2.1.1");
 KPM_LICENSE("GPL v3");
 KPM_AUTHOR("Admire, 741afb7, mengyu");
