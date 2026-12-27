@@ -47,9 +47,9 @@ INCLUDE_FLAGS := $(foreach dir,$(INCLUDE_DIRS),-I$(KP_DIR)/kernel/$(dir))
 
 objs := selinux_hook.o selinux_policy.o
 
-all: selinux_hide_kpm_$(SELINUX_VERSION).kpm
+all: selinux_hide_$(SELINUX_VERSION).kpm
 
-selinux_hide_kpm_$(SELINUX_VERSION).kpm: ${objs}
+selinux_hide_$(SELINUX_VERSION).kpm: ${objs}
 	${CC} -r -nostdlib -Wl,--no-eh-frame-hdr -o $@ $^
 ifneq ($(strip $(OBJCOPY)),)
 	${OBJCOPY} --remove-section=.eh_frame --remove-section=.eh_frame_hdr --remove-section=.rela.eh_frame $@
